@@ -139,44 +139,27 @@ def _raw_match_time_words(s: str) -> Optional[Tuple[Any, Any, Any, Any, Any, Any
     :param s: input text
     :return: (match_obj, daypart, hour_modifier, hour, minute, match_type) or None
     """
-    match_obj = None
-    match_type = None
+    # Both patterns can match without capturing any time components.
+    regular = next((m for m in re.finditer(R_HOUR_MIN, s) if any(m.groups())), None)
+    reverse = next((m for m in re.finditer(R_HOUR_MIN_REV, s) if any(m.groups())), None)
 
-    # Try regular pattern first
-    matches = list(re.finditer(R_HOUR_MIN, s))
-    group = [m.groups() for m in matches if ''.join([g for g in m.groups() if g])]
-
-    # Try reverse pattern
-    matches_rev = list(re.finditer(R_HOUR_MIN_REV, s))
-    group_rev = [m.groups() for m in matches_rev if ''.join([g for g in m.groups() if g])]
-
-    if not (group or group_rev):
-        return None
-    elif group and not group_rev:
-        daypart, hour_modifier, hour, minute = group[0]
-        match_obj = matches[0]
+    if regular and (not reverse or regular.groups().count(None) <= reverse.groups().count(None)):
+        match_obj = regular
+        daypart, hour_modifier, hour, minute = regular.groups()
         match_type = 'regular'
-    elif not group and group_rev:
-        minute, daypart, hour_modifier, hour, is_before = group_rev[0]
+    elif reverse:
+        match_obj = reverse
+        minute, daypart, hour_modifier, hour, is_before = reverse.groups()
         if minute or is_before:
             minute = (minute or '') + (' ' + (is_before or ''))
-        match_obj = matches_rev[0]
-        match_type = 'reverse'
-    elif group_rev[0].count(None) < group[0].count(None):
-        minute, daypart, hour_modifier, hour, is_before = group_rev[0]
-        if minute or is_before:
-            minute = (minute or '') + (' ' + (is_before or ''))
-        match_obj = matches_rev[0]
         match_type = 'reverse'
     else:
-        daypart, hour_modifier, hour, minute = group[0]
-        match_obj = matches[0]
-        match_type = 'regular'
+        return None
 
     # when a single number is matched, the pattern currently interprets it as an hour value
     # i.e.: "1" --> 1 hour or "egy" --> 1 hour
     # this check is designed to address this issue (R_HOUR_MIN pattern needs to be rewritten for a proper solution)
-    if not (daypart or minute or hour_modifier) and hour and not is_indeed_hour(s):
+    if not (daypart or minute or hour_modifier) and hour and not is_indeed_hour(match_obj.group()):
         return [('', '', '', '')], '', '', '', '', None
 
     return match_obj, daypart, hour_modifier, hour, minute, match_type

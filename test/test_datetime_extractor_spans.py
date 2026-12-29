@@ -86,6 +86,14 @@ test_cases_with_spans = [
     ('X január 5-én reggel', [
         {'match_text': 'január 5-én reggel', 'match_start': 2, 'match_end': 20, 'datetime_range': [datetime(2020, 1, 5, 6, 0, 0), datetime(2020, 1, 5, 10, 59, 59)]}
     ]),
+    ('=1\n        t fél 11 előtt', [
+        {'match_text': 'fél 11 előtt', 'match_start': 13, 'match_end': 25,
+         'datetime_range': [datetime(2020, 12, 18, 10, 30), datetime(2020, 12, 18, 10, 30, 59)]}
+    ]),
+    ('igen, 10-kor', [
+        {'match_text': '10-kor', 'match_start': 6, 'match_end': 12,
+         'datetime_range': [datetime(2020, 12, 18, 10), datetime(2020, 12, 18, 10, 59, 59)]}
+    ]),
     ('péntek este 8 óra', [
         {'match_text': 'péntek este 8 óra', 'match_start': 0, 'match_end': 17, 'datetime_range': [datetime(2020, 12, 18, 20, 0, 0), datetime(2020, 12, 18, 20, 59, 59)]}
     ]),
