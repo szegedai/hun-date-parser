@@ -5,6 +5,14 @@ from hun_date_parser.date_parser.datetime_extractor import text2datetime_with_sp
 
 
 test_cases_with_spans = [
+    ('=1\n        t fél 11 előtt', [
+        {'match_text': 'fél 11 előtt', 'match_start': 13, 'match_end': 25,
+         'datetime_range': [datetime(2020, 12, 18, 10, 30), datetime(2020, 12, 18, 10, 30, 59)]}
+    ]),
+    ('=1\n        t fél 11 előtt        ', [
+        {'match_text': 'fél 11 előtt', 'match_start': 13, 'match_end': 25,
+         'datetime_range': [datetime(2020, 12, 18, 10, 30), datetime(2020, 12, 18, 10, 30, 59)]}
+    ]),
     ('találkozzunk szombaton', [
         {'match_text': 'szombat', 'match_start': 13, 'match_end': 20, 'datetime_range': [datetime(2020, 12, 19, 0, 0, 0), datetime(2020, 12, 19, 23, 59, 59)]}
     ]),
