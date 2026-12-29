@@ -147,31 +147,20 @@ def _raw_match_time_words(s: str) -> Optional[Tuple[Any, Any, Any, Any, Any, Any
     group = [m.groups() for m in matches if ''.join([g for g in m.groups() if g])]
 
     # Try reverse pattern
-    matches_rev = list(re.finditer(R_HOUR_MIN_REV, s))
-    group_rev = [m.groups() for m in matches_rev if ''.join([g for g in m.groups() if g])]
+    reverse = next((m for m in re.finditer(R_HOUR_MIN_REV, s) if any(m.groups())), None)
 
-    if not (group or group_rev):
-        return None
-    elif group and not group_rev:
+    if reverse and (not group or reverse.groups().count(None) < group[0].count(None)):
+        minute, daypart, hour_modifier, hour, is_before = reverse.groups()
+        if minute or is_before:
+            minute = (minute or '') + (' ' + (is_before or ''))
+        match_obj = reverse
+        match_type = 'reverse'
+    elif group:
         daypart, hour_modifier, hour, minute = group[0]
         match_obj = matches[0]
         match_type = 'regular'
-    elif not group and group_rev:
-        minute, daypart, hour_modifier, hour, is_before = group_rev[0]
-        if minute or is_before:
-            minute = (minute or '') + (' ' + (is_before or ''))
-        match_obj = matches_rev[0]
-        match_type = 'reverse'
-    elif group_rev[0].count(None) < group[0].count(None):
-        minute, daypart, hour_modifier, hour, is_before = group_rev[0]
-        if minute or is_before:
-            minute = (minute or '') + (' ' + (is_before or ''))
-        match_obj = matches_rev[0]
-        match_type = 'reverse'
     else:
-        daypart, hour_modifier, hour, minute = group[0]
-        match_obj = matches[0]
-        match_type = 'regular'
+        return None
 
     # when a single number is matched, the pattern currently interprets it as an hour value
     # i.e.: "1" --> 1 hour or "egy" --> 1 hour
