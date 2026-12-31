@@ -5,6 +5,10 @@ from hun_date_parser.date_parser.datetime_extractor import text2datetime_with_sp
 
 
 test_cases_with_spans = [
+    ('ráérek két hét múlva szerdán 16h', [
+        {'match_text': 'két hét múlva szerdán 16h', 'match_start': 7, 'match_end': 32,
+         'datetime_range': [datetime(2020, 12, 30, 16), datetime(2020, 12, 30, 16, 59, 59)]}
+    ]),
     ('találkozzunk szombaton', [
         {'match_text': 'szombat', 'match_start': 13, 'match_end': 20, 'datetime_range': [datetime(2020, 12, 19, 0, 0, 0), datetime(2020, 12, 19, 23, 59, 59)]}
     ]),

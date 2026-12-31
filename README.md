@@ -83,7 +83,8 @@ The following formats are currently supported:
 - **Named Days of the Week**: references to specific weekdays, accounting for past, present, and future contexts.
   - Examples: `múlt vasárnap`, `kedden`, `ezen a heten hétfőn`, `jövő héten szerdán`.
 - **Counted Time Frames**: expressions indicating a number of days or weeks ago or in the future.
-  - Examples: `1 héttel ezelőtt`, `6 nappal ezelőtt`, `5 nap múlva`.
+  - Examples: `1 héttel ezelőtt`, `6 nappal ezelőtt`, `5 nap múlva`, `két hét múlva szerdán`.
+  - A weekday after `X hét múlva` selects that day in the calendar week X weeks from now.
 - **Historical Periods**: periods up to the present date, defined by days, weeks, months, or years.
   - Examples: `az előző két hétben`, `az előző két évi adatok`, `az előző 10 nap eredménye`.
 

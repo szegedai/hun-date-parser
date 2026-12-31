@@ -211,23 +211,27 @@ def match_weekday(s: str, now: datetime,
 
     res = []
     for match_obj in matches:
-        group = match_obj.groups()
-        week, day = group
-
-        date_parts: Dict[str, Any] = {
-            'match': group,
-            'match_text': match_obj.group(0),
-            'match_start': match_obj.start(),
-            'match_end': match_obj.end(),
-            'date_parts': []
-        }
-
-        n_weeks = 0
-
-        if week and 'jovo' in remove_accent(week):
+        week, count, day = match_obj.groups()
+        start = match_obj.start()
+        n_weeks = word_to_num(count) if count else 0
+        if n_weeks == -1:
+            # An unrecognized count leaves only the weekday as a match.
+            start = match_obj.start('day')
+            n_weeks = 0
+        elif count:
+            week = count
+        elif week and 'jovo' in remove_accent(week):
             n_weeks = 1
         elif week and ('mult' in remove_accent(week) or 'elozo' in remove_accent(week)):
             n_weeks = -1
+
+        date_parts: Dict[str, Any] = {
+            'match': (week, day),
+            'match_text': s[start:match_obj.end()],
+            'match_start': start,
+            'match_end': match_obj.end(),
+            'date_parts': []
+        }
 
         def to_next_week(dt):
             if dt.date() < now.date():
