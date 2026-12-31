@@ -46,6 +46,8 @@ tf_relative_day_spans = [
 ]
 
 tf_weekday_spans = [
+    ('programunk 2 hét múlva hétfő', [('2 hét múlva hétfő', 11, 28)]),
+    ('valami hét múlva hétfőn', [('hétfő', 17, 22)]),
     ('hétfőn', [('hétfő', 0, 5)]),
     ('kedden', [('kedd', 0, 4)]),
     ('szombaton', [('szombat', 0, 7)]),
@@ -90,6 +92,7 @@ tf_day_of_month_spans = [
 ]
 
 tf_n_periods_spans = [
+    ('2 hét múlva hétfő', []),
     ('3 nap múlva', [('3 nap múlva', 0, 11)]),
     ('5 nappal ezelőtt', [('5 nappal ezelőtt', 0, 16)]),
     ('egy hét múlva', [('egy hét múlva', 0, 13)]),

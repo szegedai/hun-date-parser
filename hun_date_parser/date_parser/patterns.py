@@ -20,7 +20,9 @@ R_NAMED_MONTH = r'\b(j[oöő]v[oöő].*?|tavaly.*?)?(\bjan(?:\b|\.|u[aá]r){1}|\
 R_RELATIVE_MONTH = r'(?:(\blegut[oó]bbi|\butols[oó]|\bmúlt|\but[oó]bbi|\bezen|\bebben|\baktu[aá]lis|\bj[oöő]v[oöő]|\bk[oö]vetkez[oőö]|\bk[oö]vetkezend[oőö]).*)? a?h[oó]nap'
 R_NAMED_MONTH_SME = r"(\b\d{4}(?!\d)|j[oöő]v[oöő].*?|tavaly.*?)? ?(\bjan(?:\b|\.|u[aá]r){1}|\bfeb(?:\b|r\.|\.|ru[aá]r){1}|\bm[aá]rc(?:\b|\.|ius){1}|\b[aá]pr(?:\b|\.|ilis){1}\b|m[aá]j(?:\b|\.|us){1}|\bj[uú]n(?:\b|\.|ius){1}|\bj[uú]l(?:\b|\.|ius){1}|\baug(?:\b|\.|usztus){1}|\bszept(?:\b|\.|ember){1}|\bokt(?:\b|\.|[oó]ber){1}|\bnov(?:\b|\.|ember){1}|\bdec(?:\b|\.|ember)) (elej|k[oö]zep|v[eé]g)"
 
-R_WEEKDAY = r'(?:(el[oő]z[oő]|m[uú]lt|ezen|j[oöő]v[oöő]).*)?(h[eé]tf[oő]|kedd|szerd[aá]|cs[uü]t[oö]rt[oö]k|p[eé]ntek|szombat|vas[aá]rnap)'
+R_WEEKDAY_NAME = r'h[eé]tf[oő]|kedd|szerd[aá]|cs[uü]t[oö]rt[oö]k|p[eé]ntek|szombat|vas[aá]rnap'
+R_WEEK_OFFSET = r'\b(\w+) h[eé]t m[úu]lva'
+R_WEEKDAY = rf'(?:(el[oő]z[oő]|m[uú]lt|ezen|j[oöő]v[oöő]).*|{R_WEEK_OFFSET}\s+)?(?P<day>{R_WEEKDAY_NAME})'
 R_WEEK = r'(el[oő]z[oő] h[eé]t|m[uú]lt h[eé]t|m[uú]lth[eé]t|ezen a? h[eé]t|j[oöő]v[oöő]h[eé]t|j[oöő]v[oöő] h[eé]t)'
 
 R_TODAY = r'\b(má(?:tól|ra))\b|\b(ma)\b|\b(mai nap)\b'
@@ -32,7 +34,8 @@ R_NYESTERDAY = r'\b(tegnapel[oő]tt)'
 R_NMINS_FROM_NOW = r'(([\w]*) perc m[úu]lva)'
 R_NHOURS_FROM_NOW = r'(([\w]*) [oó]ra m[úu]lva)'
 R_NDAYS_FROM_NOW = r'(([\w]*) nap m[úu]lva)'
-R_NWEEKS_FROM_NOW = r'(([\w]*) h[eé]t m[úu]lva)'
+# A following weekday sets the day of the target week in R_WEEKDAY.
+R_NWEEKS_FROM_NOW = rf'({R_WEEK_OFFSET})(?!\s+(?:{R_WEEKDAY_NAME}))'
 
 R_NMINS_PRIOR_NOW = r'(([\w]*) percc?el (ezel[oöő]tt|kor[aá]bban|kor[aá]bbi))'
 R_NHOURS_PRIOR_NOW = r'(([\w]*) [oó]r[aá]val (ezel[oöő]tt|kor[aá]bban|kor[aá]bbi))'
