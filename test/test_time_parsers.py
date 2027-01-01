@@ -5,6 +5,21 @@ from hun_date_parser.utils import Year, Month, Day, Daypart, Hour, Minute
 from hun_date_parser.date_parser.time_parsers import match_digi_clock, match_time_words, match_now, match_hwords
 
 
+@pytest.mark.parametrize('text', ['félrebillent fejjel', 'tejjel', 'széjjel', 'kéjjel'])
+def test_unrelated_words_are_not_night(text):
+    assert match_time_words(text) == []
+
+
+@pytest.mark.parametrize('text', [
+    'éjjel', 'ejjel', 'ma éjjel', 'holnapéjjel', 'tegnapejjel', 'féléjjel', 'középéjjel',
+    'virradatéjjel', 'bánatéjjel', 'gyászéjjel', 'viharéjjel'
+])
+def test_night_words(text):
+    match, = match_time_words(text)
+    assert match['date_parts'] == [Daypart(5, 'time_words')]
+    assert match['match_text'] == text
+
+
 def test_match_digi_clock():
     fn = 'digi_clock'
     tf = [('kedden 8:45', [[Hour(8, fn), Minute(45, fn)]]),
